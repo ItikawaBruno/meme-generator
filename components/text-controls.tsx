@@ -23,17 +23,17 @@ export default function TextControls({ addText, selectedId, textElements, hasIma
 
     return (
         <>
-            <Card className="border border-white/10 bg-white/5">
+            <Card className="border border-white/10 bg-[#212121]">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-gray-200">
-                        <Type className="w-5 h-5 text-emerald-500"/>
+                    <CardTitle className="flex items-center gap-2 text-zinc-200">
+                        <Type className="w-5 h-5 text-zinc-400" />
                         Text Elements
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Button 
-                        className="w-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20" 
-                        onClick={addText} 
+                    <Button
+                        className="w-full bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 transition-colors"
+                        onClick={addText}
                         disabled={!hasImage}
                     >
                         Add New Text Layer
@@ -42,10 +42,10 @@ export default function TextControls({ addText, selectedId, textElements, hasIma
             </Card>
             {
                 selectedId && selectedText && (
-                    <Card className="border border-white/10 bg-white/5 mt-4">
+                    <Card className="border border-white/10 bg-[#212121] mt-4">
                         <CardHeader>
-                            <CardTitle className="flex items-center gap-2 text-gray-200">
-                                <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
+                            <CardTitle className="flex items-center gap-2 text-zinc-200">
+                                <span className="h-2 w-2 rounded-full bg-zinc-400"></span>
                                 Edit Text Layer
                             </CardTitle>
                         </CardHeader>
@@ -53,19 +53,19 @@ export default function TextControls({ addText, selectedId, textElements, hasIma
                             <div className="space-y-4">
                                 <div>
                                     <Label className="text-gray-300">Text Content</Label>
-                                    <Input 
-                                        className="mt-2 bg-white/5 border-white/10 text-gray-200 focus:border-emerald-500/50 placeholder-gray-500" 
-                                        placeholder="Enter your meme text..." 
-                                        value={selectedText.text} 
+                                    <Input
+                                        className="mt-2 bg-[#171717] border-white/10 text-zinc-200 focus:border-white/20 placeholder-zinc-500"
+                                        placeholder="Enter your meme text..."
+                                        value={selectedText.text}
                                         onChange={(e) => updateText(selectedId, e.target.value)}
                                     />
                                 </div>
-                                <Button 
-                                    variant="outline" 
-                                    className="w-full bg-pink-500/10 hover:bg-pink-500/20 text-pink-400 border-pink-500/20 gap-2"
+                                <Button
+                                    variant="outline"
+                                    className="w-full bg-white/5 hover:bg-red-500/10 text-red-400 border-white/10 hover:border-red-500/30 transition-colors gap-2"
                                     onClick={() => deleteText(selectedId)}
                                 >
-                                    <RotateCcw className="w-4 h-4"/>
+                                    <RotateCcw className="w-4 h-4" />
                                     Delete Layer
                                 </Button>
                             </div>
